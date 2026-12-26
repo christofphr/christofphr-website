@@ -16,3 +16,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+// Once the first screen has loaded, fetch the remaining grid photos in the
+// background so they are ready before the visitor scrolls to them
+window.addEventListener('load', function() {
+    document.querySelectorAll('.work-grid-item img, .studio-item img').forEach(img => {
+        img.loading = 'eager';
+    });
+});
